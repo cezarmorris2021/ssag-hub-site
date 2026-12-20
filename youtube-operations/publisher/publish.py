@@ -80,12 +80,11 @@ def validate_manifest(m: dict, video_path: str | Path):
         },
     }
 
-def oauth_service(client_secrets: str, token_path: Path):
+def oauth_credentials(client_secrets: str, token_path: Path, scopes=SCOPES):
     try:
         from google_auth_oauthlib.flow import InstalledAppFlow
         from google.auth.transport.requests import Request
         from google.oauth2.credentials import Credentials
-        from googleapiclient.discovery import build
     except ImportError as exc:
         raise RuntimeError("Install youtube-operations/publisher/requirements.txt first.") from exc
     if not Path(client_secrets).is_file():
@@ -95,15 +94,22 @@ def oauth_service(client_secrets: str, token_path: Path):
         raise RuntimeError("OAuth token must be a regular owner-only file (mode 0600); never use a shared location.")
     creds = None
     if token_path.exists():
-        creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+        creds = Credentials.from_authorized_user_file(str(token_path), scopes)
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
-            flow = InstalledAppFlow.from_client_secrets_file(client_secrets, SCOPES)
+            flow = InstalledAppFlow.from_client_secrets_file(client_secrets, scopes)
             creds = flow.run_local_server(port=0)
         atomic_private_json(token_path, json.loads(creds.to_json()))
-    return build("youtube", "v3", credentials=creds)
+    if not creds.has_scopes(scopes):
+        raise RuntimeError("Required OAuth permissions were not granted. Reauthorize the intended channel.")
+    return creds
+
+
+def oauth_service(client_secrets: str, token_path: Path):
+    from googleapiclient.discovery import build
+    return build("youtube", "v3", credentials=oauth_credentials(client_secrets, token_path))
 
 def authorize_channel(youtube):
     identity = youtube.channels().list(part="id,snippet", mine=True).execute().get("items", [])
