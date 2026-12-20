@@ -53,3 +53,13 @@ Documentation:
 - Added real media preflight, a separately approved schedule, private persistent receipts, and fail-closed duplicate prevention for the exact media hash on a destination channel. A pending attempt needs manual reconciliation; it is not a successful upload.
 - Fixed browser scene splitting for real line breaks and stricter evidence URL/ID validation. Browser jobs remain local manual records, not authenticated platform proof.
 - OAuth consent, live upload, public schedule, playback, analytics, cloud synchronization and client commercial acceptance remain outstanding until verified against a real business channel.
+
+### Read-only analytics collection (requires separate owner consent)
+
+Enable YouTube Analytics API in the owner's existing Google Cloud project. Use the same private OAuth client configuration with a separate read-only analytics token:
+
+`python youtube-operations/publisher/analytics.py --expected-channel UC_YOUR_REAL_CHANNEL_ID --start-date 2026-12-01 --end-date 2026-12-19`
+
+The report validates the actual authenticated channel before requesting real daily views, watch-time minutes and subscriber gains/losses. It saves only provider-returned rows in the owner's private local directory; an empty report is not converted to made-up zeros. No monetary scope is requested. Actual channel reports remain unverified until authorized and successfully retrieved. The analytics script does not connect the browser dashboard or shared cloud service.
+
+Official API reference: https://developers.google.com/youtube/analytics/reference/reports/query
