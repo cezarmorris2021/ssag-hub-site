@@ -70,9 +70,12 @@ class VerifiedDeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"allow-schedule"):publish.main([str(self.manifest),"--video",str(self.video),"--upload-approved"])
             oauth.assert_not_called()
     def test_non_media_rejected_before_oauth(self):
-        with patch.object(publish,"oauth_service") as oauth:
+        with patch.object(publish,"oauth_service") as oauth, patch.object(publish.shutil,"which",return_value="/usr/bin/ffprobe"), patch.object(publish.subprocess,"run",return_value=Mock(returncode=1)):
             with self.assertRaisesRegex(ValueError,"FFprobe"):publish.main([str(self.manifest),"--video",str(self.video),"--upload-approved"])
             oauth.assert_not_called()
+    def test_missing_ffprobe_fails_closed(self):
+        with patch.object(publish.shutil,"which",return_value=None):
+            with self.assertRaisesRegex(RuntimeError,"FFprobe is required"):publish.require_playable_video(self.video)
     def test_refuses_shared_ledger_directory(self):
         shared=self.base/"shared"
         shared.mkdir(mode=0o755)
