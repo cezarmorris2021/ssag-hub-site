@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import re
+import shutil
 import subprocess
 import tempfile
 import json
@@ -133,6 +134,8 @@ def atomic_private_json(path: Path, value: dict):
 
 def require_playable_video(video_path):
     """Check actual media, not just a filename and length, before an upload."""
+    if not shutil.which("ffprobe"):
+        raise RuntimeError("FFprobe is required for media validation; install FFmpeg before uploading.")
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=codec_type:format=duration", "-of", "json",
