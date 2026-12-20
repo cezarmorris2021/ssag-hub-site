@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from render import check_project, render
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "publisher"))
+from publish import require_playable_video
 
 class ShortsRenderingTests(unittest.TestCase):
     def test_reject_unbounded_script(self):
@@ -27,5 +29,7 @@ class ShortsRenderingTests(unittest.TestCase):
             self.assertTrue(out.is_file())
             self.assertGreater(out.stat().st_size,1024)
             self.assertEqual(result["size"],"360x640")
+            require_playable_video(out)
 
 if __name__=="__main__": unittest.main()
+

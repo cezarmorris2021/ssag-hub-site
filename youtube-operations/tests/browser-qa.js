@@ -14,11 +14,14 @@ const assert = require('node:assert/strict');
     await page.locator('#createJob').click();
     assert.equal(await page.locator('#jobs .task').count(),1);
     assert.equal(await page.locator('#countAll').textContent(),'1');
-    await page.locator('#script').fill('Make your phone easier to use\\nArrange everyday shortcuts\\n\\nReduce screen clutter\\nMove unused apps off the home screen');
+    await page.locator('#script').fill('Make your phone easier to use\nArrange everyday shortcuts\n\nReduce screen clutter\nMove unused apps off the home screen');
     const shortProject=page.waitForEvent('download');
     await page.locator('#exportRenderProject').click();
     const projectDownload=await shortProject;
-    assert.match(projectDownload.suggestedFilename(),/\\.json$/);
+    const project=JSON.parse(require("node:fs").readFileSync(await projectDownload.path(),"utf8"));
+    assert.equal(project.scenes.length,2);
+    assert.equal(project.scenes[0].body,"Arrange everyday shortcuts");
+    assert.match(projectDownload.suggestedFilename(),/\.json$/);
     await page.locator('#thumbHeadline').fill('SSAG CHANNEL TEST');
     await page.locator('#renderThumbnail').click();
     const thumb=page.waitForEvent('download');
@@ -36,6 +39,11 @@ const assert = require('node:assert/strict');
     await page.locator('#downloadPack').click();
     assert.match(await page.locator('#exportStatus').textContent(),/approval/i);
     assert.deepEqual(failures,[]);
+    for (const width of [320,390,1440]) {
+      await page.setViewportSize({width,height:850});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"Horizontal overflow at "+width);
+    }
     console.log('REAL BROWSER PASS: weekly content job, local counters, PNG thumbnail, support ticket, CSV export, rights/approval blocker.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+
