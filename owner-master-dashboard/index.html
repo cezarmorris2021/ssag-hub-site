@@ -72,6 +72,7 @@
 <script src="./capabilities.js"></script>
 <script>
 let registry='',items=[],cats=[],statuses=[];
+const registryInput=document.getElementById('q'),registryCategory=document.getElementById('category'),registryStatusSelect=document.getElementById('status'),registryCount=document.getElementById('count'),registryShown=document.getElementById('shown'),registryAssets=document.getElementById('assets'),registryLinks=document.getElementById('links');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const direct={
   'SSAG Master Owner Command Center / Owner Dashboard':'https://cezarmorris2021.github.io/ssag-hub-site/owner-master-dashboard/',
@@ -85,12 +86,16 @@ const direct={
   'AscendEdge Media Group Website':'https://cezarmorris2021.github.io/ascendedge-site/'
 };
 
-Promise.all([1,2,3,4].map(i=>fetch('./assets-'+i+'.txt').then(r=>r.text())))
-  .then(parts=>{registry=parts.join('\n');parse();render();renderLinks()})
-  .catch(()=>count.textContent='Registry data could not be loaded.');
+renderLinks();
+Promise.all([1,2,3,4].map(i=>fetch('./assets-'+i+'.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Missing registry part '+i);return r.text()})))
+  .then(parts=>{registry=parts.join('\n');parse();render()})
+  .catch(e=>{registryCount.textContent='Registry data could not be loaded: '+e.message;registryShown.textContent='0';});
 
 function parse(){
-  items=registry.split(/\r?\n/).filter(Boolean).map(line=>{
+  const rows=registry.split(/\r?\n/).filter(Boolean);
+  if(rows.length!==389||rows.some(line=>!/^\d+\|[^|]+\|.+$/.test(line)))throw Error('Historical registry failed integrity check');
+  if(new Set(rows.map(line=>line.split('|')[0])).size!==389)throw Error('Duplicate historical registry identifiers');
+  items=rows.map(line=>{
     const p=line.split('|');
     const x={id:p[0],category:p[1]||'Uncategorized',name:p.slice(2).join('|')};
     const intel=SSAGAssetIntel.capability(x);
@@ -99,16 +104,16 @@ function parse(){
   });
   cats=[...new Set(items.map(x=>x.category))].sort();
   statuses=[...new Set(items.map(x=>x.status))].sort();
-  cats.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;category.append(o)});
-  statuses.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;status.append(o)});
+  cats.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;registryCategory.append(o)});
+  statuses.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;registryStatusSelect.append(o)});
 }
 function render(){
-  const qq=q.value.toLowerCase(),c=category.value,s=status.value;
+  const qq=registryInput.value.toLowerCase(),c=registryCategory.value,s=registryStatusSelect.value;
   const a=items.filter(x=>(!qq||(x.name+' '+x.category+' '+x.desc+' '+x.value+' '+x.status+' '+x.next).toLowerCase().includes(qq))&&(!c||x.category===c)&&(!s||x.status===s));
-  shown.textContent=a.length; count.textContent=a.length+' matching assets';
-  assets.innerHTML=a.map(x=>`<div class="asset"><div class="id">#${x.id}</div><div><div class="name">${esc(x.name)}</div><div class="cat">${esc(x.category)}</div><div class="desc">${esc(x.desc)}</div><div class="intel"><div><b>Business value</b><span>${esc(x.value)}</span></div><div><b>Status / class</b><span>${esc(x.status)}</span></div><div><b>Owner reason</b><span>This belongs here so you can judge the asset without opening every file or remembering why it was built.</span></div></div><div class="next"><b>Next action already identified:</b> ${esc(x.next)}</div></div><div class="link">${direct[x.name]?`<a class="btn" target="_blank" rel="noopener" href="${direct[x.name]}">Open</a>`:'<span class="muted">Registry record</span>'}</div></div>`).join('');
+  registryShown.textContent=a.length; registryCount.textContent=a.length+' matching assets';
+  registryAssets.innerHTML=a.map(x=>`<div class="asset"><div class="id">#${x.id}</div><div><div class="name">${esc(x.name)}</div><div class="cat">${esc(x.category)}</div><div class="desc">${esc(x.desc)}</div><div class="intel"><div><b>Business value</b><span>${esc(x.value)}</span></div><div><b>Status / class</b><span>${esc(x.status)}</span></div><div><b>Owner reason</b><span>This belongs here so you can judge the asset without opening every file or remembering why it was built.</span></div></div><div class="next"><b>Next action already identified:</b> ${esc(x.next)}</div></div><div class="link">${direct[x.name]?`<a class="btn" target="_blank" rel="noopener" href="${direct[x.name]}">Open</a>`:'<span class="muted">Registry record</span>'}</div></div>`).join('');
 }
-q.oninput=render; category.oninput=render; status.oninput=render;
+registryInput.oninput=render; registryCategory.oninput=render; registryStatusSelect.oninput=render;
 
 function renderLinks(){
   const arr=[
@@ -132,7 +137,7 @@ function renderLinks(){
     ['Cezar Master Build Launchpad','https://cezar-master-build-launchpad.vercel.app','Prior owner launchpad for completed builds.'],
     ['Revenue-Ready Make-Up Suite (prior)','https://revenue-ready-makeup-suite.vercel.app','Earlier deployed make-up suite preserved as a historical asset.']
   ];
-  links.innerHTML=arr.map(x=>`<div class="card"><span class="badge ready">LINKED</span><h3>${esc(x[0])}</h3><p>${esc(x[2])}</p><a class="btn" target="_blank" rel="noopener" href="${x[1]}">Open</a></div>`).join('');
+  registryLinks.innerHTML=arr.map(x=>`<div class="card"><span class="badge ready">LINKED</span><h3>${esc(x[0])}</h3><p>${esc(x[2])}</p><a class="btn" target="_blank" rel="noopener" href="${x[1]}">Open</a></div>`).join('');
 }
 
 fetch('./system-status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(s=>{
