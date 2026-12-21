@@ -1,101 +1,11 @@
 {
-  "checkedAt": "2026-12-21T01:08:03.991Z",
-  "source": "GitHub connector (accessible public repositories)",
+  "checkedAt": "2026-12-21T01:09:49.210Z",
+  "source": "GitHub public repository API via scheduled workflow",
   "owners": [
-    "datatranferservice-hue",
-    "cezarmorris2021"
+    "cezarmorris2021",
+    "datatranferservice-hue"
   ],
   "repositories": [
-    {
-      "name": "employee-call-dispatch",
-      "full_name": "datatranferservice-hue/employee-call-dispatch",
-      "description": "Employee scheduling, call routing, appointment tracking, and owner operations dashboard.",
-      "owner": {
-        "login": "datatranferservice-hue"
-      },
-      "html_url": "https://github.com/datatranferservice-hue/employee-call-dispatch",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-12-14T05:57:06Z",
-      "updated_at": "2026-09-19T12:09:40Z"
-    },
-    {
-      "name": "quantum-gadgetry",
-      "full_name": "cezarmorris2021/quantum-gadgetry",
-      "description": "Quantum Gadgetry – Global Intelligence Gadget Division",
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/quantum-gadgetry",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-11-21T22:27:03Z",
-      "updated_at": "2025-11-23T04:20:40Z"
-    },
-    {
-      "name": "ssag-platform",
-      "full_name": "cezarmorris2021/ssag-platform",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/ssag-platform",
-      "homepage": null,
-      "has_pages": false,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-11-21T22:24:53Z",
-      "updated_at": "2025-12-03T00:39:54Z"
-    },
-    {
-      "name": "ideal-computing-machine",
-      "full_name": "cezarmorris2021/ideal-computing-machine",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/ideal-computing-machine",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-11-21T22:16:00Z",
-      "updated_at": "2025-12-03T00:44:45Z"
-    },
-    {
-      "name": "ssag-platform-v3",
-      "full_name": "cezarmorris2021/ssag-platform-v3",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/ssag-platform-v3",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-12-21T01:04:08Z",
-      "updated_at": "2025-12-07T03:02:04Z"
-    },
-    {
-      "name": "ssag-hub-site",
-      "full_name": "cezarmorris2021/ssag-hub-site",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/ssag-hub-site",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-12-21T01:06:48Z",
-      "updated_at": "2026-11-12T12:37:43Z"
-    },
     {
       "name": "ascendedge-site",
       "full_name": "cezarmorris2021/ascendedge-site",
@@ -110,36 +20,6 @@
       "private": false,
       "pushed_at": "2026-12-21T01:06:35Z",
       "updated_at": "2025-12-08T11:59:33Z"
-    },
-    {
-      "name": "edgeforce-site",
-      "full_name": "cezarmorris2021/edgeforce-site",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/edgeforce-site",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-11-21T22:27:07Z",
-      "updated_at": "2025-12-08T12:08:18Z"
-    },
-    {
-      "name": "owner-dashboard-site",
-      "full_name": "cezarmorris2021/owner-dashboard-site",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/owner-dashboard-site",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-12-12T11:43:02Z",
-      "updated_at": "2026-04-08T21:43:54Z"
     },
     {
       "name": "cezarmorris2021-upupandaway-site",
@@ -157,49 +37,79 @@
       "updated_at": "2025-12-08T22:37:19Z"
     },
     {
-      "name": "SSAG-Licensing-Platform",
-      "full_name": "cezarmorris2021/SSAG-Licensing-Platform",
+      "name": "edgeforce-site",
+      "full_name": "cezarmorris2021/edgeforce-site",
       "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/SSAG-Licensing-Platform",
+      "html_url": "https://github.com/cezarmorris2021/edgeforce-site",
       "homepage": null,
       "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-11-21T22:16:06Z",
-      "updated_at": "2026-01-04T05:22:37Z"
+      "pushed_at": "2026-11-21T22:27:07Z",
+      "updated_at": "2025-12-08T12:08:18Z"
     },
     {
-      "name": "Sentinel_Zero-",
-      "full_name": "cezarmorris2021/Sentinel_Zero-",
-      "description": "Moving Buddies LLC – Hauling • Delivery • Moving in Tucson, AZ",
+      "name": "employee-call-dispatch",
+      "full_name": "cezarmorris2021/employee-call-dispatch",
+      "description": "Employee scheduling, call routing, appointment tracking, and owner operations dashboard.",
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/Sentinel_Zero-",
+      "html_url": "https://github.com/cezarmorris2021/employee-call-dispatch",
       "homepage": null,
       "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-11-21T22:16:12Z",
-      "updated_at": "2026-03-27T05:51:27Z"
+      "pushed_at": "2026-11-21T22:29:11Z",
+      "updated_at": "2026-08-10T00:35:06Z"
     },
     {
-      "name": "luna-grace-boutique",
-      "full_name": "cezarmorris2021/luna-grace-boutique",
+      "name": "employee-call-dispatch-",
+      "full_name": "cezarmorris2021/employee-call-dispatch-",
+      "description": "Employee scheduling, call routing, appointment tracking, and owner operations dashboard.",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/employee-call-dispatch-",
+      "homepage": null,
+      "has_pages": false,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-11-21T22:24:56Z",
+      "updated_at": "2026-08-09T22:14:17Z"
+    },
+    {
+      "name": "enterprise-wealth-legacy",
+      "full_name": "cezarmorris2021/enterprise-wealth-legacy",
+      "description": "Enterprise Wealth & Legacy Operating System — A comprehensive framework for managing businesses, real estate, investments, intellectual property, governance, and long-term family succession through a centralized holding company and enterprise operating system.",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/enterprise-wealth-legacy",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-11-21T22:24:57Z",
+      "updated_at": "2026-07-08T05:51:26Z"
+    },
+    {
+      "name": "ideal-computing-machine",
+      "full_name": "cezarmorris2021/ideal-computing-machine",
       "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/luna-grace-boutique",
+      "html_url": "https://github.com/cezarmorris2021/ideal-computing-machine",
       "homepage": null,
       "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-12-16T11:42:49Z",
-      "updated_at": "2025-12-10T10:02:38Z"
+      "pushed_at": "2026-11-21T22:16:00Z",
+      "updated_at": "2025-12-03T00:44:45Z"
     },
     {
       "name": "iron-oak-outfitters",
@@ -217,19 +127,64 @@
       "updated_at": "2025-12-13T03:28:33Z"
     },
     {
-      "name": "Sentinel-Zero-LLC-",
-      "full_name": "cezarmorris2021/Sentinel-Zero-LLC-",
+      "name": "luna-grace-boutique",
+      "full_name": "cezarmorris2021/luna-grace-boutique",
       "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/Sentinel-Zero-LLC-",
+      "html_url": "https://github.com/cezarmorris2021/luna-grace-boutique",
       "homepage": null,
-      "has_pages": false,
+      "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-12-21T01:02:14Z",
-      "updated_at": "2026-03-18T11:26:31Z"
+      "pushed_at": "2026-12-16T11:42:49Z",
+      "updated_at": "2025-12-10T10:02:38Z"
+    },
+    {
+      "name": "owner-dashboard-site",
+      "full_name": "cezarmorris2021/owner-dashboard-site",
+      "description": null,
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/owner-dashboard-site",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-12-12T11:43:02Z",
+      "updated_at": "2026-04-08T21:43:54Z"
+    },
+    {
+      "name": "quantum-gadgetry",
+      "full_name": "cezarmorris2021/quantum-gadgetry",
+      "description": "Quantum Gadgetry – Global Intelligence Gadget Division",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/quantum-gadgetry",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-11-21T22:27:03Z",
+      "updated_at": "2025-11-23T04:20:40Z"
+    },
+    {
+      "name": "sentinel-zero-call-command",
+      "full_name": "cezarmorris2021/sentinel-zero-call-command",
+      "description": "Mobile-friendly Sentinel Zero call command center for managing leads",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/sentinel-zero-call-command",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-12-12T11:40:15Z",
+      "updated_at": "2026-07-11T20:28:30Z"
     },
     {
       "name": "Sentinel-Zero-LLC",
@@ -247,19 +202,64 @@
       "updated_at": "2026-04-08T04:40:07Z"
     },
     {
-      "name": "SSAG-services-page-",
-      "full_name": "cezarmorris2021/SSAG-services-page-",
-      "description": "SSAG services page",
+      "name": "Sentinel-Zero-LLC-",
+      "full_name": "cezarmorris2021/Sentinel-Zero-LLC-",
+      "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/SSAG-services-page-",
+      "html_url": "https://github.com/cezarmorris2021/Sentinel-Zero-LLC-",
+      "homepage": null,
+      "has_pages": false,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-12-21T01:02:14Z",
+      "updated_at": "2026-03-18T11:26:31Z"
+    },
+    {
+      "name": "sentinel-zero-system",
+      "full_name": "cezarmorris2021/sentinel-zero-system",
+      "description": null,
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/sentinel-zero-system",
+      "homepage": null,
+      "has_pages": false,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-11-21T22:24:55Z",
+      "updated_at": "2026-04-09T03:58:16Z"
+    },
+    {
+      "name": "Sentinel_Zero-",
+      "full_name": "cezarmorris2021/Sentinel_Zero-",
+      "description": "Moving Buddies LLC – Hauling • Delivery • Moving in Tucson, AZ",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/Sentinel_Zero-",
       "homepage": null,
       "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-11-21T22:24:59Z",
-      "updated_at": "2026-11-21T22:22:10Z"
+      "pushed_at": "2026-11-21T22:16:12Z",
+      "updated_at": "2026-03-27T05:51:27Z"
+    },
+    {
+      "name": "ssag-call-system",
+      "full_name": "cezarmorris2021/ssag-call-system",
+      "description": "SSAG AI Call System – Mobile-first outbound calling tool. Enter a lead’s name and phone number, tap CALL, and trigger an AI-powered call instantly. Built for fast outreach, lead qualification, and automated follow-up without relying on paid automation platforms.",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/ssag-call-system",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-12-12T11:38:47Z",
+      "updated_at": "2026-04-20T09:33:16Z"
     },
     {
       "name": "ssag-command-center",
@@ -292,36 +292,6 @@
       "updated_at": "2026-11-21T23:16:24Z"
     },
     {
-      "name": "sentinel-zero-system",
-      "full_name": "cezarmorris2021/sentinel-zero-system",
-      "description": null,
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/sentinel-zero-system",
-      "homepage": null,
-      "has_pages": false,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-11-21T22:24:55Z",
-      "updated_at": "2026-04-09T03:58:16Z"
-    },
-    {
-      "name": "ssag-call-system",
-      "full_name": "cezarmorris2021/ssag-call-system",
-      "description": "SSAG AI Call System – Mobile-first outbound calling tool. Enter a lead’s name and phone number, tap CALL, and trigger an AI-powered call instantly. Built for fast outreach, lead qualification, and automated follow-up without relying on paid automation platforms.",
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/ssag-call-system",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-12-12T11:38:47Z",
-      "updated_at": "2026-04-20T09:33:16Z"
-    },
-    {
       "name": "ssag-enterprise-operating-system",
       "full_name": "cezarmorris2021/ssag-enterprise-operating-system",
       "description": "SSAG Enterprise Operating System - Command Center, CRM, Revenue Engine, Asset Registry, Opportunity Tracking, SOP Vault, Legal Vault, and Executive Intelligence.",
@@ -337,64 +307,94 @@
       "updated_at": "2026-06-24T02:52:28Z"
     },
     {
-      "name": "enterprise-wealth-legacy",
-      "full_name": "cezarmorris2021/enterprise-wealth-legacy",
-      "description": "Enterprise Wealth & Legacy Operating System — A comprehensive framework for managing businesses, real estate, investments, intellectual property, governance, and long-term family succession through a centralized holding company and enterprise operating system.",
+      "name": "ssag-hub-site",
+      "full_name": "cezarmorris2021/ssag-hub-site",
+      "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/enterprise-wealth-legacy",
+      "html_url": "https://github.com/cezarmorris2021/ssag-hub-site",
       "homepage": null,
       "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-11-21T22:24:57Z",
-      "updated_at": "2026-07-08T05:51:26Z"
+      "pushed_at": "2026-12-21T01:09:31Z",
+      "updated_at": "2026-11-12T12:37:43Z"
     },
     {
-      "name": "sentinel-zero-call-command",
-      "full_name": "cezarmorris2021/sentinel-zero-call-command",
-      "description": "Mobile-friendly Sentinel Zero call command center for managing leads",
+      "name": "SSAG-Licensing-Platform",
+      "full_name": "cezarmorris2021/SSAG-Licensing-Platform",
+      "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/sentinel-zero-call-command",
+      "html_url": "https://github.com/cezarmorris2021/SSAG-Licensing-Platform",
       "homepage": null,
       "has_pages": true,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-12-12T11:40:15Z",
-      "updated_at": "2026-07-11T20:28:30Z"
+      "pushed_at": "2026-11-21T22:16:06Z",
+      "updated_at": "2026-01-04T05:22:37Z"
     },
     {
-      "name": "employee-call-dispatch",
-      "full_name": "cezarmorris2021/employee-call-dispatch",
-      "description": "Employee scheduling, call routing, appointment tracking, and owner operations dashboard.",
+      "name": "ssag-platform",
+      "full_name": "cezarmorris2021/ssag-platform",
+      "description": null,
       "owner": {
         "login": "cezarmorris2021"
       },
-      "html_url": "https://github.com/cezarmorris2021/employee-call-dispatch",
-      "homepage": null,
-      "has_pages": true,
-      "archived": false,
-      "private": false,
-      "pushed_at": "2026-11-21T22:29:11Z",
-      "updated_at": "2026-08-10T00:35:06Z"
-    },
-    {
-      "name": "employee-call-dispatch-",
-      "full_name": "cezarmorris2021/employee-call-dispatch-",
-      "description": "Employee scheduling, call routing, appointment tracking, and owner operations dashboard.",
-      "owner": {
-        "login": "cezarmorris2021"
-      },
-      "html_url": "https://github.com/cezarmorris2021/employee-call-dispatch-",
+      "html_url": "https://github.com/cezarmorris2021/ssag-platform",
       "homepage": null,
       "has_pages": false,
       "archived": false,
       "private": false,
-      "pushed_at": "2026-11-21T22:24:56Z",
-      "updated_at": "2026-08-09T22:14:17Z"
+      "pushed_at": "2026-11-21T22:24:53Z",
+      "updated_at": "2025-12-03T00:39:54Z"
+    },
+    {
+      "name": "ssag-platform-v3",
+      "full_name": "cezarmorris2021/ssag-platform-v3",
+      "description": null,
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/ssag-platform-v3",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-12-21T01:04:08Z",
+      "updated_at": "2025-12-07T03:02:04Z"
+    },
+    {
+      "name": "SSAG-services-page-",
+      "full_name": "cezarmorris2021/SSAG-services-page-",
+      "description": "SSAG services page",
+      "owner": {
+        "login": "cezarmorris2021"
+      },
+      "html_url": "https://github.com/cezarmorris2021/SSAG-services-page-",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-11-21T22:24:59Z",
+      "updated_at": "2026-11-21T22:22:10Z"
+    },
+    {
+      "name": "employee-call-dispatch",
+      "full_name": "datatranferservice-hue/employee-call-dispatch",
+      "description": "Employee scheduling, call routing, appointment tracking, and owner operations dashboard.",
+      "owner": {
+        "login": "datatranferservice-hue"
+      },
+      "html_url": "https://github.com/datatranferservice-hue/employee-call-dispatch",
+      "homepage": null,
+      "has_pages": true,
+      "archived": false,
+      "private": false,
+      "pushed_at": "2026-12-14T05:57:06Z",
+      "updated_at": "2026-09-19T12:09:40Z"
     }
   ]
 }
