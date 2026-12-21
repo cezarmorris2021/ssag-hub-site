@@ -8,6 +8,10 @@ on:
     paths:
       - '.github/workflows/owner-system-health.yml'
 
+concurrency:
+  group: owner-system-health-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -16,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -144,4 +150,10 @@ jobs:
           git add owner-master-dashboard/system-status.json owner-master-dashboard/repository-inventory.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: update owner system health [skip ci]"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
