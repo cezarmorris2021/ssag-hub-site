@@ -24,7 +24,11 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const systems = [
-            ['Master Owner Dashboard','https://cezarmorris2021.github.io/ssag-hub-site/owner-master-dashboard/','Cezar Master Build Dashboard'],
+            ['Master Owner Dashboard','https://cezarmorris2021.github.io/ssag-hub-site/owner-master-dashboard/','Cezar Master Build Dashboard',['https://github.com/cezarmorris2021/ssag-hub-site/tree/main/youtube-operations/publisher']],
+            ['AscendEdge Media Group','https://cezarmorris2021.github.io/ascendedge-site/','AscendEdge Media Group – Marketing Systems That Turn Attention Into Customers',['id="packages"','id="contact"','</html>']],
+            ['SSAG Platform v3','https://cezarmorris2021.github.io/ssag-platform-v3/','SSAG – Stealth Systems Automation Group',['id="tracks"','</tbody>','</html>']],
+            ['SSAG Platform v3 application','https://cezarmorris2021.github.io/ssag-platform-v3/apply.html','Apply – SSAG',['https://forms.gle/SpxuXWmUbDeeeBXC9','Open SSAG application','</html>']],
+            ['Up Up & Away','https://cezarmorris2021.github.io/cezarmorris2021-upupandaway-site/','UP UP & AWAY | Beyond Ordinary',['id="brandFallback"','id="studio"','</html>']],
             ['Arizona Website Opportunity Engine','https://cezarmorris2021.github.io/ssag-hub-site/arizona-website-opportunity-engine/'],
             ['Revenue-Ready Make-Good Suite','https://cezarmorris2021.github.io/ssag-hub-site/revenue-ready-make-good/'],
             ['SSAG Owner Launchpad','https://ssag-owner-launchpad.vercel.app'],
@@ -50,7 +54,7 @@ jobs:
             ['GitHub Public Repository API','https://api.github.com/users/cezarmorris2021/repos?per_page=1&type=public','@github-repositories']
           ];
 
-          async function check([name,url,expectedTitle]) {
+          async function check([name,url,expectedTitle,requiredMarkers=[]]) {
             const started=Date.now();
             const kind=expectedTitle==='@github-repositories'?'inventory':(url.includes('.onrender.com/')?'backend':'website');
             const maxAttempts=kind==='backend'?3:1, pause=12000;
@@ -75,6 +79,9 @@ jobs:
                   if(title!==expectedTitle){
                     result.ok=false;result.classification='content_mismatch';
                     result.error='Expected page title "'+expectedTitle+'"; received "'+title+'"';
+                  }else if(requiredMarkers.length){
+                    const absent=requiredMarkers.filter(marker=>!html.includes(marker));
+                    if(absent.length){result.ok=false;result.classification='content_mismatch';result.error='Missing page-integrity markers: '+absent.join(', ');}
                   }
                 }
                 return result;
