@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: '20'
       - name: Check owner-visible systems
+        env:
+          GH_INVENTORY_TOKEN: ${{ github.token }}
         run: |
           node <<'NODE'
           const fs = require('fs');
@@ -54,7 +56,33 @@ jobs:
             ['GitHub Public Repository API','https://api.github.com/users/cezarmorris2021/repos?per_page=1&type=public','@github-repositories']
           ];
 
+          async function inventory(){
+            const started=Date.now(), name='GitHub Public Repository API',url='https://api.github.com/users/cezarmorris2021/repos?per_page=100&type=public';
+            try{
+              const owners=['cezarmorris2021','datatranferservice-hue'];
+              const headers={'user-agent':'SSAG-Owner-Health/2.1','accept':'application/vnd.github+json'};
+              if(process.env.GH_INVENTORY_TOKEN)headers.authorization='Bearer '+process.env.GH_INVENTORY_TOKEN;
+              const repos=[];
+              for(const owner of owners){
+                let finished=false;
+                for(let page=1;page<=20;page++){
+                  const res=await fetch('https://api.github.com/users/'+owner+'/repos?per_page=100&type=public&page='+page,{headers,redirect:'error',signal:AbortSignal.timeout(20000)});
+                  if(!res.ok)return {name,url,kind:'inventory',ok:false,status:res.status,ms:Date.now()-started,classification:'inventory_unavailable',error:'GitHub repository listing unavailable for '+owner+'; previous snapshot preserved'};
+                  const data=await res.json();
+                  if(!Array.isArray(data))throw Error('Invalid repository listing');
+                  for(const r of data)if(r.private===false && r.owner?.login===owner)repos.push({name:r.name,full_name:r.full_name,description:r.description||null,owner:{login:owner},html_url:r.html_url,homepage:r.homepage,has_pages:r.has_pages,archived:r.archived,private:false,pushed_at:r.pushed_at,updated_at:r.updated_at});
+                  if(data.length<100){finished=true;break;}
+                }
+                if(!finished)throw Error('Repository pagination exceeded safety limit');
+              }
+              if(!repos.length)throw Error('Empty repository inventory; previous snapshot preserved');
+              const snapshot={checkedAt:new Date().toISOString(),source:'GitHub public repository API via scheduled workflow',owners,repositories:repos};
+              fs.writeFileSync('owner-master-dashboard/repository-inventory.json',JSON.stringify(snapshot,null,2)+'\n');
+              return {name,url,kind:'inventory',ok:true,status:200,ms:Date.now()-started,classification:'healthy',repositoryCount:repos.length};
+            }catch(e){return {name,url,kind:'inventory',ok:false,status:null,ms:Date.now()-started,classification:'inventory_unavailable',error:String(e.message||e).slice(0,180)};}
+          }
           async function check([name,url,expectedTitle,requiredMarkers=[]]) {
+            if(expectedTitle==='@github-repositories')return inventory();
             const started=Date.now();
             const kind=expectedTitle==='@github-repositories'?'inventory':(url.includes('.onrender.com/')?'backend':'website');
             const maxAttempts=kind==='backend'?3:1, pause=12000;
@@ -113,7 +141,7 @@ jobs:
         run: |
           git config user.name "SSAG Health Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add owner-master-dashboard/system-status.json
+          git add owner-master-dashboard/system-status.json owner-master-dashboard/repository-inventory.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: update owner system health [skip ci]"
           git push
