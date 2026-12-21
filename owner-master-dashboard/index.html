@@ -172,6 +172,6 @@ fetch('./youtube-capability-proof.json',{cache:'no-store'}).then(r=>{if(!r.ok)th
   info.textContent=(s.blocker||'YouTube upload proof missing')+' Evidence audit date: '+(s.audited_on||'unknown')+'.';
 }).catch(()=>{document.getElementById('youtubeCapabilityText').textContent='YouTube capability proof unavailable; do not infer publishing works.'});
 </script>
-<script src="./live-repositories.js" defer></script>
+<script src="./live-repositories.js?v=bed8c4719938" defer></script>
 </body>
 </html>
