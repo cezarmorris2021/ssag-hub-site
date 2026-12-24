@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-24T07:07:01.246Z",
+  "checkedAt": "2026-12-24T19:25:52.019Z",
   "total": 28,
-  "healthy": 27,
-  "unhealthy": 1,
+  "healthy": 28,
+  "unhealthy": 0,
   "confirmedPageProblems": 0,
   "backendTimeouts": 0,
-  "backendHttpErrors": 1,
+  "backendHttpErrors": 0,
   "systems": [
     {
       "name": "Master Owner Dashboard",
@@ -13,7 +13,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 249,
+      "ms": 220,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Cezar Master Build Dashboard"
@@ -24,7 +24,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 186,
+      "ms": 159,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "AscendEdge Media Group – Marketing Systems That Turn Attention Into Customers"
@@ -35,7 +35,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 183,
+      "ms": 157,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "SSAG – Stealth Systems Automation Group"
@@ -46,7 +46,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 164,
+      "ms": 152,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Apply – SSAG"
@@ -57,7 +57,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 165,
+      "ms": 143,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "UP UP & AWAY | Beyond Ordinary"
@@ -68,7 +68,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 185,
+      "ms": 195,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -78,7 +78,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 188,
+      "ms": 176,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -88,7 +88,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 246,
+      "ms": 254,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -98,7 +98,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 374,
+      "ms": 243,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Cezar Master Build Launchpad"
@@ -109,7 +109,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 363,
+      "ms": 303,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -119,7 +119,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 384,
+      "ms": 294,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -129,7 +129,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 410,
+      "ms": 323,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -139,7 +139,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 270,
+      "ms": 239,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -149,7 +149,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 348,
+      "ms": 416,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -159,7 +159,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 350,
+      "ms": 372,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -169,7 +169,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 459,
+      "ms": 455,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -179,7 +179,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 478,
+      "ms": 359,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -189,7 +189,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 468,
+      "ms": 439,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -199,7 +199,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 557,
+      "ms": 497,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Savings Command Center"
@@ -210,7 +210,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 544,
+      "ms": 460,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Local Arbitrage Scanner"
@@ -221,7 +221,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 609,
+      "ms": 451,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Revenue Ready Make-Up Suite"
@@ -232,7 +232,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 483,
+      "ms": 438,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -240,11 +240,11 @@
       "name": "CallFlow Health",
       "url": "https://callflow-command.onrender.com/api/health",
       "kind": "backend",
-      "ok": false,
-      "status": 503,
-      "ms": 24781,
+      "ok": true,
+      "status": 200,
+      "ms": 25268,
       "attempts": 3,
-      "classification": "backend_http_error"
+      "classification": "healthy"
     },
     {
       "name": "Sentinel Zero AI Outbound Health",
@@ -252,7 +252,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 24757,
+      "ms": 24698,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -262,7 +262,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 24957,
+      "ms": 24808,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -272,7 +272,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 24899,
+      "ms": 24940,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -282,7 +282,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 24985,
+      "ms": 24865,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -292,7 +292,7 @@
       "kind": "inventory",
       "ok": true,
       "status": 200,
-      "ms": 991,
+      "ms": 964,
       "classification": "healthy",
       "repositoryCount": 26
     }
