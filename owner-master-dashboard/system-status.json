@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T07:44:44.870Z",
+  "checkedAt": "2026-12-31T20:26:10.145Z",
   "total": 28,
   "healthy": 26,
   "unhealthy": 2,
@@ -13,7 +13,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 254,
+      "ms": 267,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Cezar Master Build Dashboard"
@@ -24,7 +24,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 173,
+      "ms": 159,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "AscendEdge Media Group – Marketing Systems That Turn Attention Into Customers"
@@ -35,7 +35,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 163,
+      "ms": 182,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "SSAG – Stealth Systems Automation Group"
@@ -46,7 +46,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 166,
+      "ms": 179,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Apply – SSAG"
@@ -57,7 +57,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 169,
+      "ms": 157,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "UP UP & AWAY | Beyond Ordinary"
@@ -68,7 +68,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 209,
+      "ms": 147,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -78,7 +78,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 230,
+      "ms": 174,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -88,7 +88,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 319,
+      "ms": 324,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -98,7 +98,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 172,
+      "ms": 366,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Cezar Master Build Launchpad"
@@ -109,7 +109,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 237,
+      "ms": 268,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -119,7 +119,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 323,
+      "ms": 381,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -129,7 +129,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 349,
+      "ms": 286,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -139,7 +139,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 261,
+      "ms": 221,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -149,7 +149,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 293,
+      "ms": 415,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -159,7 +159,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 295,
+      "ms": 429,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -169,7 +169,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 313,
+      "ms": 384,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -179,7 +179,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 446,
+      "ms": 450,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -189,7 +189,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 453,
+      "ms": 326,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -199,7 +199,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 493,
+      "ms": 379,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Savings Command Center"
@@ -210,7 +210,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 539,
+      "ms": 523,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Local Arbitrage Scanner"
@@ -221,7 +221,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 403,
+      "ms": 408,
       "attempts": 1,
       "classification": "healthy",
       "pageTitle": "Revenue Ready Make-Up Suite"
@@ -232,7 +232,7 @@
       "kind": "website",
       "ok": true,
       "status": 200,
-      "ms": 434,
+      "ms": 384,
       "attempts": 1,
       "classification": "healthy"
     },
@@ -242,7 +242,7 @@
       "kind": "backend",
       "ok": false,
       "status": 503,
-      "ms": 24895,
+      "ms": 24544,
       "attempts": 3,
       "classification": "backend_http_error"
     },
@@ -252,7 +252,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 24808,
+      "ms": 24771,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -262,7 +262,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 25147,
+      "ms": 24566,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -272,7 +272,7 @@
       "kind": "backend",
       "ok": false,
       "status": 503,
-      "ms": 24901,
+      "ms": 24568,
       "attempts": 3,
       "classification": "backend_http_error"
     },
@@ -282,7 +282,7 @@
       "kind": "backend",
       "ok": true,
       "status": 200,
-      "ms": 25207,
+      "ms": 24624,
       "attempts": 3,
       "classification": "healthy"
     },
@@ -292,7 +292,7 @@
       "kind": "inventory",
       "ok": true,
       "status": 200,
-      "ms": 1093,
+      "ms": 926,
       "classification": "healthy",
       "repositoryCount": 26
     }
